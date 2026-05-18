@@ -1,0 +1,40 @@
+# Tenant configuration — 3 fake tenants for the reference implementation.
+#
+# This schema is intentionally the same one you'd use at 50 tenants. Per-tenant
+# overrides should be additive (defaults at top, overrides at the tenant level)
+# so the 3 -> 50 extrapolation doesn't require a new file format.
+#
+# Copy to tenants.yaml (gitignored) before running the gateway.
+
+defaults:
+  rate_limit_rpm: 60
+  daily_token_budget: 25000
+  preferred_model: gpt-4o-mini
+  data_residency: us-east
+  sla_tier: silver
+
+tenants:
+  acme:
+    # Gold tier, EU residency, mid-volume.
+    rate_limit_rpm: 100
+    daily_token_budget: 50000
+    preferred_model: gpt-4o
+    data_residency: eu-west
+    sla_tier: gold
+
+  globex:
+    # Gold tier, US, high-volume — most aggressive caller in this dataset.
+    rate_limit_rpm: 500
+    daily_token_budget: 200000
+    preferred_model: claude-sonnet-4-6
+    data_residency: us-east
+    sla_tier: gold
+
+  initech:
+    # Silver tier, KSA-local residency, intentionally tight budget so the
+    # load test can demonstrate the "tenant blows their budget" failure mode.
+    rate_limit_rpm: 50
+    daily_token_budget: 10000
+    preferred_model: llama-3-8b
+    data_residency: ksa-local
+    sla_tier: silver

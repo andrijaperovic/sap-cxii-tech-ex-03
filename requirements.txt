@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.5
+pyyaml>=6.0
+redis>=5.0   # for the Redis-backed rate-limiter option (candidates can swap from in-memory)
+locust>=2.20
